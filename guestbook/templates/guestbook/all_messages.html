@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guestbook</title>
+</head>
+<body>
+    <h1>All Guestbook Messages</h1>
+
+    {% for message in messages %}
+        <p>
+            <strong>{{ message.name }}</strong><br>
+            {{ message.message }}<br>
+            <small>{{ message.datetime_created }}</small><br>
+            <a href="/{{ message.id }}/">View</a>
+        </p>
+        <hr>
+    {% empty %}
+        <p>No messages yet.</p>
+    {% endfor %}
+</body>
+</html>
